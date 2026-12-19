@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05070c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ULTRON AI — Autonomous Core OS v7</title>
+  <style>
+    /* ==========================================================================
+       1. TRUE MULTI-COLOR GLASSMORPHISM (DARK & LIGHT + TINTED GLASS PANELS)
+       ========================================================================== */
+    :root {
+      --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'Courier New', Courier, monospace;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --hue-shift: 0deg;
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #04060c;
+      --glass-bg: linear-gradient(145deg, var(--accent-soft), rgba(11, 15, 26, 0.76));
+      --glass-bg-heavy: linear-gradient(145deg, var(--accent-soft), rgba(7, 10, 18, 0.94));
+      --glass-border: var(--accent-border);
+      --text-primary: #f5f8ff;
+      --text-secondary: #b4bfd6;
+      --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 16px var(--accent-soft);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #eef3fa;
+      --glass-bg: linear-gradient(145deg, var(--accent-soft), rgba(255, 255, 255, 0.80));
+      --glass-bg-heavy: linear-gradient(145deg, var(--accent-soft), rgba(255, 255, 255, 0.95));
+      --glass-border: var(--accent-border);
+      --text-primary: #091122;
+      --text-secondary: #334155;
+      --shadow-glass: 0 10px 26px rgba(15, 23, 42, 0.14), 0 0 14px var(--accent-soft);
+    }
+
+    /* 9 Distinct Theme Accents + Hue-Rotate Sync for Transparent Logo */
+    [data-accent="cyberblue"] {
+      --accent: #00a8ff;
+      --accent-glow: rgba(0, 168, 255, 0.65);
+      --accent-soft: rgba(0, 168, 255, 0.22);
+      --accent-border: rgba(0, 168, 255, 0.42);
+      --hue-shift: 0deg;
+    }
+    [data-accent="crimson"] {
+      --accent: #ff2a4b;
+      --accent-glow: rgba(255, 42, 75, 0.65);
+      --accent-soft: rgba(255, 42, 75, 0.24);
+      --accent-border: rgba(255, 42, 75, 0.45);
+      --hue-shift: 138deg;
+    }
+    [data-accent="emerald"] {
+      --accent: #00e676;
+      --accent-glow: rgba(0, 230, 118, 0.65);
+      --accent-soft: rgba(0, 230, 118, 0.22);
+      --accent-border: rgba(0, 230, 118, 0.42);
+      --hue-shift: 275deg;
+    }
+    [data-accent="violet"] {
+      --accent: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.65);
+      --accent-soft: rgba(168, 85, 247, 0.24);
+      --accent-border: rgba(168, 85, 247, 0.45);
+      --hue-shift: 55deg;
+    }
+    [data-accent="gold"] {
+      --accent: #ffab00;
+      --accent-glow: rgba(255, 171, 0, 0.65);
+      --accent-soft: rgba(255, 171, 0, 0.24);
+      --accent-border: rgba(255, 171, 0, 0.45);
+      --hue-shift: 195deg;
+    }
+    [data-accent="aqua"] {
+      --accent: #00f5d4;
+      --accent-glow: rgba(0, 245, 212, 0.65);
+      --accent-soft: rgba(0, 245, 212, 0.22);
+      --accent-border: rgba(0, 245, 212, 0.42);
+      --hue-shift: 332deg;
+    }
+    [data-accent="magenta"] {
+      --accent: #ff2e93;
+      --accent-glow: rgba(255, 46, 147, 0.65);
+      --accent-soft: rgba(255, 46, 147, 0.24);
+      --accent-border: rgba(255, 46, 147, 0.45);
+      --hue-shift: 112deg;
+    }
+    [data-accent="sunset"] {
+      --accent: #ff6d00;
+      --accent-glow: rgba(255, 109, 0, 0.65);
+      --accent-soft: rgba(255, 109, 0, 0.24);
+      --accent-border: rgba(255, 109, 0, 0.45);
+      --hue-shift: 172deg;
+    }
+    [data-accent="platinum"] {
+      --accent: #94a3b8;
+      --accent-glow: rgba(148, 163, 184, 0.6);
+      --accent-soft: rgba(148, 163, 184, 0.22);
+      --accent-border: rgba(148, 163, 184, 0.4);
+      --hue-shift: 0deg;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 24%, var(--accent-glow), transparent 54%),
+        radial-gradient(circle at 12% 85%, var(--accent-soft), transparent 48%),
+        radial-gradient(circle at 88% 75%, var(--accent-soft), transparent 48%);
+      color: var(--text-primary);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.35s ease, background-image 0.35s ease, color 0.35s ease;
+    }
+
+    /* ==========================================================================
+       2. TOP GLASS HEADER & FLOATING MINI WAKE PILL
+       ========================================================================== */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--glass-bg-heavy);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.96rem;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+      display: block;
+      letter-spacing: 0.4px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Floating Mini Logo Overlay Pill & Active "ULTRON ON WORK" Symbol */
+    #floating-ultron-pill {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg-heavy);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      cursor: move;
+      user-select: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    #floating-ultron-pill.wake-triggered {
+      transform: scale(1.14);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 32px var(--accent), 0 0 14px var(--accent-glow);
+      background: rgba(5, 10, 22, 0.96);
+      color: #fff;
+    }
+
+    .mini-logo-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: hue-rotate(var(--hue-shift)) saturate(1.25) drop-shadow(0 0 6px var(--accent));
+    }
+
+    #floating-ultron-pill.wake-triggered .mini-logo-thumb {
+      width: 34px;
+      height: 34px;
+      animation: avatarSpeak 0.45s ease-in-out infinite alternate;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .switch-slider::before {
+      content: '';
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .switch-toggle input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+
+
+    /* ==========================================================================
+       3. MAIN WORKSPACE — GUARANTEED VISIBLE CHAT INPUT ABOVE BOTTOM DOCK
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 78px 14px;
+      overflow-y: auto;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-glass);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* ==========================================================================
+       4. TRANSPARENT BACKGROUND-REMOVED ULTRON LOGO + HOLOGRAPHIC HUD RING
+       ========================================================================== */
+    .orb-stage {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 8px 10px 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb-stage::before {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      filter: blur(22px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ultron-avatar-container {
+      position: relative;
+      width: 178px;
+      height: 178px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    /* Subtle rotating energy ring behind the transparent Ultron figure */
+    .holo-aura-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--accent);
+      box-shadow: 0 0 22px var(--accent-glow), inset 0 0 18px var(--accent-soft);
+      opacity: 0.65;
+      animation: spinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      100% { transform: rotate(360deg); }
+    }
+
+    .ultron-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: hue-rotate(var(--hue-shift)) saturate(1.28) contrast(1.06)
+              drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85))
+              drop-shadow(0 0 16px var(--accent-glow));
+      transition: filter 0.35s ease, transform 0.25s ease;
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    [data-accent="platinum"] .ultron-avatar-img {
+      filter: grayscale(1) brightness(1.15) contrast(1.15)
+              drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85))
+              drop-shadow(0 0 16px var(--accent-glow));
+    }
+
+    .ultron-avatar-container.listening .ultron-avatar-img {
+      animation: avatarFloat 2.8s ease-in-out infinite;
+    }
+
+    .ultron-avatar-container.speaking .ultron-avatar-img {
+      animation: avatarSpeak 0.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes avatarFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+
+    @keyframes avatarSpeak {
+      0% { transform: scale(0.99); filter: hue-rotate(var(--hue-shift)) saturate(1.25) brightness(1) drop-shadow(0 0 14px var(--accent-glow)); }
+      100% { transform: scale(1.05); filter: hue-rotate(var(--hue-shift)) saturate(1.5) brightness(1.22) drop-shadow(0 0 26px var(--accent)); }
+    }
+
+    .status-banner {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-align: center;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       5. CHAT FEED & ALWAYS-VISIBLE INPUT BAR
+       ========================================================================== */
+    .chat-card {
+      flex: 1;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-log {
+      flex: 1;
+      min-height: 70px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      line-height: 1.42;
+      max-width: 88%;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+
+    .msg.ultron {
+      align-self: flex-start;
+      background: var(--glass-bg-heavy);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+
+    .input-row {
+      flex-shrink: 0;
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 4px;
+    }
+
+    .glass-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--glass-bg-heavy);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-soft);
+    }
+
+    .primary-btn {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transition: var(--transition);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       6. IN-APP AUTONOMOUS BROWSER DISPLAY
+       ========================================================================== */
+    .browser-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .browser-frame-wrap {
+      flex: 1;
+      min-height: 320px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: #0b0e14;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #ultron-browser-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 320px;
+      border: none;
+      background: #fff;
+    }
+
+    .yt-results-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      max-height: 360px;
+      background: #090c14;
+      color: #fff;
+    }
+
+    .yt-results-panel.active {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       7. LIVE CAMERA & FACE MONITORING
+       ========================================================================== */
+    .camera-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--accent);
+    }
+
+    #camera-video, #camera-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #00e676;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border: 1px solid rgba(0, 230, 118, 0.4);
+    }
+
+    /* ==========================================================================
+       8. SELF-HEALING DIAGNOSTIC ENGINE TERMINAL
+       ========================================================================== */
+    .diag-terminal {
+      background: #050608;
+      color: #00e676;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      max-height: 220px;
+      overflow-y: auto;
+      line-height: 1.48;
+    }
+
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       9. BOTTOM GLASS NAVIGATION DOCK
+       ========================================================================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 8px;
+      left: 12px;
+      right: 12px;
+      background: var(--glass-bg-heavy);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      box-shadow: var(--shadow-glass);
+      z-index: 50;
+    }
+
+    .dock-item {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 9px;
+      border-radius: 13px;
+      transition: var(--transition);
+    }
+
+    .dock-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .dock-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       10. LOCK SCREEN OVERLAY & VAULT LOCKED/UNLOCKED STATES
+       ========================================================================== */
+    #lockscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.96);
+      backdrop-filter: blur(28px);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 46px 20px;
+      color: #fff;
+    }
+
+    #lockscreen-overlay.active {
+      display: flex;
+    }
+
+    .lock-clock {
+      font-size: 3.4rem;
+      font-weight: 200;
+      letter-spacing: 2px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .color-chip {
+      displa
