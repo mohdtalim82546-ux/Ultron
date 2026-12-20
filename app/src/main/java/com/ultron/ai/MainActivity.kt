@@ -38,7 +38,8 @@ class MainActivity : Activity() {
         request: android.webkit.WebResourceRequest?
     ): Boolean {
         val url = request?.url?.toString() ?: return false
-        if (url.startsWith("intent:") || url.startsWith("tel:") || url.startsWith("sms:") || url.startsWith("mailto:")) {
+        if (url.startsWith("intent:") || url.startsWith("tel:") || url.startsWith("sms:") || url.startsWith("mailto:") || url.contains("youtube.com") || url.contains("youtu.be") || url.contains("whatsapp.com") || url.contains("instagram.com")) {
+            
             try {
                 val intent = if (url.startsWith("intent:")) {
                     android.content.Intent.parseUri(url, android.content.Intent.URI_INTENT_SCHEME)
