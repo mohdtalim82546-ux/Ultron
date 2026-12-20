@@ -51,7 +51,7 @@ class FloatingIconService : Service() {
         }
             .setContentTitle("ULTRON OS Active")
             .setContentText("Tap floating icon to open Ultron")
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher)
             .setContentIntent(pendingIntent)
             .build()
 
@@ -62,7 +62,7 @@ class FloatingIconService : Service() {
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
         floatingView = ImageView(this).apply {
-            setImageResource(R.mipmap.ic_launcher)
+            setImageResource(R.drawable.ic_launcher)
             setBackgroundColor(Color.TRANSPARENT)
         }
 
