@@ -32,7 +32,30 @@ class MainActivity : Activity() {
         settings.mediaPlaybackRequiresUserGesture = false
         settings.allowFileAccess = true
 
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+    override fun shouldOverrideUrlLoading(
+        view: WebView?,
+        request: android.webkit.WebResourceRequest?
+    ): Boolean {
+        val url = request?.url?.toString() ?: return false
+        if (url.startsWith("intent:") || url.startsWith("tel:") || url.startsWith("sms:") || url.startsWith("mailto:")) {
+            try {
+                val intent = if (url.startsWith("intent:")) {
+                    android.content.Intent.parseUri(url, android.content.Intent.URI_INTENT_SCHEME)
+                } else {
+                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                }
+                startActivity(intent)
+                return true
+            } catch (e: Exception) {
+                e.printStackTrace()
+                return true
+            }
+        }
+        return false
+    }
+}
+
         webView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread {
