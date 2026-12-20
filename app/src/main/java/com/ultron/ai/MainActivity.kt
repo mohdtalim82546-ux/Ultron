@@ -113,5 +113,37 @@ class MainActivity : Activity() {
             )
             activity.startActivity(intent)
         }
+            @JavascriptInterface
+    fun openCamera() {
+        try {
+            val intent = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+            activity.startActivity(intent)
+        } catch (e: Exception) {
+            showToast("Camera error")
+        }
+    }
+
+    @JavascriptInterface
+    fun openYouTube() {
+        openApp("com.google.android.youtube")
+    }
+
+    @JavascriptInterface
+    fun startFloatingOverlay() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M &&
+            !Settings.canDrawOverlays(activity)
+        ) {
+            openOverlaySettings()
+            return
+        }
+        val intent = Intent(activity, FloatingIconService::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            activity.startForegroundService(intent)
+        } else {
+            activity.startService(intent)
+        }
+        showToast("Ultron Floating Icon ON")
+    }
+
     }
 }
