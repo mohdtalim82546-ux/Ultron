@@ -2270,7 +2270,7 @@
       }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEvenULTRONtListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('ultron_theme');
       const savedAccent = localStorage.getItem('ultron_accent');
       if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -2288,7 +2288,7 @@
       runSelfHealScan(false);
     });
 
-    /* ULTRON CONTROL CENTER — additive features, preserving existing modules */
+    /*  CONTROL CENTER — additive features, preserving existing modules */
     const ULTRON_NATIVE = () => window.UltronAndroid || window.AndroidBridge || null;
     const UC_PANELS = ['menu','profile','wake','permissions','settings'];
     function openUltronPanel(which='menu'){
@@ -2312,12 +2312,59 @@
       }
       alert(feature+' requires a native Android Accessibility/Notification/Phone bridge. The switch is saved as a preference only; the feature is not active in this HTML page.');
     }
-    function saveUltronProfile(){
-      const profile={first:document.getElementById('uc-first').value.trim(),last:document.getElementById('uc-last').value.trim(),memory:document.getElementById('uc-memory').value,voice:localStorage.getItem('ultron_voice')||'male',style:localStorage.getItem('ultron_voice_style')||'Classic'};
-      localStorage.setItem('ultron_profile',JSON.stringify(profile));
-      /* API secrets stay in the existing Vault; this profile field is not persisted. */
-      refreshUltronSettings();alert('Profile and memory saved on this device.');
+    async function saveUltronProfile(){
+  const profile={
+    first:document.getElementById('uc-first').value.trim(),
+    last:document.getElementById('uc-last').value.trim(),
+    memory:document.getElementById('uc-memory').value,
+    voice:localStorage.getItem('ultron_voice')||'male',
+    style:localStorage.getItem('ultron_voice_style')||'Classic'
+  };
+
+  localStorage.setItem('ultron_profile',JSON.stringify(profile));
+
+  try{
+    const userId=await ensureUltronUser();
+
+    const {error}=await ultronSupabase
+      .from('ultron_memory')
+      .upsert({
+        user_id:userId,
+        role:'profile',
+        content:JSON.stringify(profile)
+      },{onConflict:'user_id,role'});
+
+    if(error) throw error;
+
+    refreshUltronSettings();
+    alert('Profile and memory saved to Supabase!');
+  }catch(error){
+    console.error(error);
+    alert('Cloud save failed: '+error.message);
+  }
     }
+    const ULTRON_SUPABASE_URL = 'https://vtwhxcrgrnqjonghuazu.supabase.co';
+const ULTRON_SUPABASE_KEY = 'sb_publishable_-zLpWH4b5tx4HFEpOVnGHw_e0PAVjE7';
+
+const ultronSupabase = window.supabase.createClient(
+  ULTRON_SUPABASE_URL,
+  ULTRON_SUPABASE_KEY
+);
+
+async function ensureUltronUser() {
+  const { data: { session }, error: sessionError } =
+    await ultronSupabase.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (session) return session.user.id;
+
+  const { data, error } = await ultronSupabase.auth.signInAnonymously();
+
+  if (error) throw error;
+
+  return data.user.id;
+}
     function loadUltronProfile(){
       let p={};try{p=JSON.parse(localStorage.getItem('ultron_profile')||'{}')}catch(e){}
       document.getElementById('uc-first').value=p.first||'';document.getElementById('uc-last').value=p.last||'';document.getElementById('uc-memory').value=p.memory||'';
