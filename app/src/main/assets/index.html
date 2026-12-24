@@ -2270,7 +2270,7 @@
       }
     });
 
-    window.addEvenULTRONtListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('ultron_theme');
       const savedAccent = localStorage.getItem('ultron_accent');
       if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
